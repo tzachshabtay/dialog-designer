@@ -731,6 +731,7 @@ export class DetectiveScene extends Phaser.Scene {
     if (this.caseStarted || this.shuttingDown) return;
     this.caseStartPending = false;
     this.caseStarted = true;
+    window.dispatchEvent(new CustomEvent("arcade:feature", {detail: "Case started"}));
     this.startBackgroundMusic();
     this.startCaseIntro();
 
@@ -776,6 +777,7 @@ export class DetectiveScene extends Phaser.Scene {
     ) return;
     const suspect = this.suspects.get(suspectId);
     if (!suspect) return;
+    window.dispatchEvent(new CustomEvent("arcade:feature", {detail: "Interview started"}));
     this.selectedSuspect = suspectId;
     this.syncEnablement();
     this.setSuspectFocus(suspectId);
@@ -981,6 +983,7 @@ export class DetectiveScene extends Phaser.Scene {
   }
 
   private handleOptionSelected(optionId: string): void {
+    window.dispatchEvent(new CustomEvent("arcade:feature", {detail: "Dialogue choice"}));
     if (!optionId.endsWith("leave") && optionId !== "lucien.final.wait") {
       this.consumed.add(optionId);
     }
@@ -1314,6 +1317,7 @@ export class DetectiveScene extends Phaser.Scene {
   }
 
   private showSolvedCard(): void {
+    window.dispatchEvent(new CustomEvent("arcade:feature", {detail: "Case solved"}));
     this.destroyChoiceButtons();
     this.setDialogVisible(true);
     this.speakerText.setVisible(true).setText("CASE CLOSED").setColor("#8ff0dc");
